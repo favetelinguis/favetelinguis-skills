@@ -134,13 +134,6 @@
   (display-battery-mode 1)
   (winner-mode 1) ; use C-c left/right to go over layouts
   (global-auto-revert-mode 1)
-  ;; Open project files read-only; toggle with C-x C-q when editing is needed.
-  (defun my/project-file-read-only ()
-    "Make newly opened project files read-only."
-    (require 'project)
-    (when (project-current nil)
-      (read-only-mode 1)))
-  (add-hook 'find-file-hook #'my/project-file-read-only)
   ;; line:col/total-lines, the total is cached per buffer modification so it
   ;; is not recounted on every redisplay
   (defvar-local my/line-count--cache nil "Cons of (MODIFIED-TICK . LINE-COUNT).")

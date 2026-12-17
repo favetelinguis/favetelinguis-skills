@@ -1,8 +1,8 @@
 ;;; init.el --- Emacs configuration -*- lexical-binding: t; -*-
 
-;; Emacs 31 configuration, originally for graphical (pgtk) Emacs.
+;; Emacs 31 configuration for terminal (TTY) Emacs via emacsclient/daemon.
 ;; Organized with outline headings (;;; and ;;;;); M-s M-s (`consult-outline')
-;; navigates them.  GUI chrome is disabled in early-init.el.
+;; navigates them.  Menu bar is disabled in early-init.el.
 
 ;;; Elpaca
 (defvar elpaca-installer-version 0.12)
@@ -49,12 +49,12 @@
   ;; Enable use-package :ensure support for Elpaca.
   (elpaca-use-package-mode))
 
-;; A GUI Emacs started from the compositor or a launcher does not inherit the
+;; A daemon started by launchd (macOS) or systemd (Linux) does not inherit the
 ;; login shell environment, so import it.  Started from a shell it already has it.
 (use-package exec-path-from-shell
   :ensure t
   :config
-  (when (or (daemonp) (display-graphic-p))
+  (when (daemonp)
     (dolist (var '("NIRI_SOCKET"
 		   "OPENAI_API_KEY"
 		   "TAVILY_API_KEY"))
@@ -75,9 +75,9 @@
 (use-package savehist
   :ensure nil
   :init
-  ;; save lots of good things between restarts
+  ;; Don't save the kill ring: it can contain passwords copied by pass.
   ;; (register-alist is left out: markers/window configs in it can't be read back)
-  (setq savehist-additional-variables '(kill-ring search-ring regexp-search-ring))
+  (setq savehist-additional-variables '(search-ring regexp-search-ring))
   (savehist-mode 1))
 
 ;; This is added only for keybindings that should override all other keybindings
@@ -114,7 +114,6 @@
   (prog-mode . (lambda () (setq truncate-lines t))); prevent long line warpping in prog modes
   ;; Disable electric-pair in Lisp modes
   (emacs-lisp-mode . (lambda () (electric-pair-local-mode -1)))
-  (clojure-mode . (lambda () (electric-pair-local-mode -1)))
   (lisp-mode . (lambda () (electric-pair-local-mode -1)))
   ;; get rid of all ansi controls in compilation buffer (only the new output)
   (compilation-filter . (lambda ()
@@ -230,35 +229,49 @@
                       (if (string-suffix-p "\n" code) "" "\n")))
     (message "Copied %s" location)))
 
-;;; GUI
+;;; Terminal
 (use-package emacs
   :ensure nil
   :custom
-  ;; Never use GTK dialogs or tooltips; ask in the echo area / minibuffer.
-  (use-dialog-box nil)
-  (use-file-dialog nil)
-  (x-gtk-use-system-tooltips nil)
   ;; Quiet, steady cursor.
   (blink-cursor-mode nil)
   (cursor-in-non-selected-windows nil)
-  ;; Resize frames by pixel, not character cells (tiling-window-manager friendly).
-  (frame-resize-pixelwise t)
-  (window-resize-pixelwise t)
-  ;; Draw underlines at the font descent line, for cleaner text.
-  (x-underline-at-descent-line t)
-  ;; Use the system clipboard for kill/yank (pgtk talks to Wayland natively).
+  ;; Sync cursor shape/color and window title with modern terminals (e.g. Ghostty).
+  (xterm-update-cursor t)
+  (xterm-set-window-title t)
+  ;; Silence "When done with this frame, type C-x 5 0" on emacsclient connect.
+  (server-client-instructions nil)
+  ;; Use the system clipboard for kill/yank (backed by `xclip-mode' in TTY frames).
   (select-enable-clipboard t)
   (select-enable-primary nil)
   ;; Keep text copied in other programs on the kill ring before killing.
   (save-interprogram-paste-before-kill t)
   (kill-do-not-save-duplicates t)
   :config
-  (tooltip-mode -1)                     ; show tooltips in the echo area
-  ;; Smooth, pixel-precise mouse and touchpad scrolling.
-  (pixel-scroll-precision-mode 1)
-  ;; Font.  JetBrains Mono is installed; fall back silently when it is missing.
-  (when (find-font (font-spec :name "JetBrains Mono"))
-    (set-face-attribute 'default nil :family "JetBrains Mono" :height 120)))
+  ;; Emacs 31: Unicode box-drawing borders for windows and TTY child frames,
+  ;; and clean truncation/continuation glyphs.
+  (standard-display-unicode-special-glyphs)
+  (prettify-special-glyphs-mode 1)
+  ;; Ghostty is not in `xterm--auto-xt-mouse-allowed-names' yet, so enable explicitly.
+  (xterm-mouse-mode 1))
+
+;; Kitty Keyboard Protocol for full key disambiguation in Ghostty (macOS/Linux);
+;; falls back gracefully in terminals that do not support KKP.
+(use-package kkp
+  :ensure t
+  :config
+  (global-kkp-mode +1))
+
+;; Cross-platform TTY clipboard integration (pbcopy on macOS, wl-copy on Wayland,
+;; xclip/xsel on X11); works through multiplexers like Herdr where OSC 52 probes
+;; are not answered.
+(use-package xclip
+  :ensure t
+  :config
+  (when (or (eq system-type 'darwin)
+            (getenv "WAYLAND_DISPLAY")
+            (getenv "DISPLAY"))
+    (xclip-mode 1)))
 
 ;;; Tree-sitter
 (use-package treesit
@@ -318,7 +331,7 @@
                  . ("jindex")))
   :bind
   (:map eglot-mode-map ; C-h . for eldoc M-.,? for xref
-	("C-c a" . eglot-code-actions)
+	("C-c e" . eglot-code-actions)
 	("C-c r" . eglot-rename)))
 
 ;;; Debugger
@@ -376,9 +389,9 @@
   :custom
   ;; Make the popup appear quicker
   (corfu-popupinfo-delay '(0.5 . 0.5))
-  ;; Always have the same width
-  (corfu-min-width 80)
-  (corfu-max-width corfu-min-width)
+  ;; Keep TTY child-frame popups readable in split terminal windows.
+  (corfu-min-width 30)
+  (corfu-max-width 80)
   (corfu-count 14)
   (corfu-scroll-margin 4)
   ;; Have Corfu wrap around when going up
@@ -419,7 +432,7 @@
 
 ;;; Theme
 ;; Built-in Modus themes, matching the ghostty theme.
-(load-theme 'modus-operandi t)
+(load-theme 'modus-operandi-tinted t)
 
 ;; Config file modes
 (use-package markdown-mode
@@ -458,7 +471,7 @@
   ;; Automatically kill timemachine buffer when quitting
   (setq git-timemachine-quit-to-invoking-buffer t))
 
-;; Indicators are drawn in the fringe.
+;; Indicators are drawn in the margin since TTY frames have no fringes.
 (use-package diff-hl
   :ensure t
   :demand t
@@ -479,7 +492,8 @@
   :config
   (which-key-add-key-based-replacements
     "C-x v h"  "git-hunk")
-  (global-diff-hl-mode 1))
+  (global-diff-hl-mode 1)
+  (diff-hl-margin-mode 1))
 
 ;;; Completions stack vertico - orderless - marginalia - consult
 (use-package vertico
@@ -600,7 +614,7 @@
   ;; (setq consult-preview-key 'nil)
   (setq consult-preview-key "C-.")
   (consult-customize
-   consult-theme consult-man consult-org-agenda :preview-key '(:debounce 0.2 any))
+   consult-theme consult-man :preview-key '(:debounce 0.2 any))
   ;; (setq consult-preview-key '("S-<down>" "S-<up>"))
   ;; For some commands and buffer sources it is useful to configure the
   ;; :preview-key on a per-command basis using the `consult-customize' macro.
@@ -633,18 +647,75 @@
   (setq org-default-todo-file (expand-file-name "tasks.org" org-directory))
   (setq org-agenda-files (list org-directory))
   (unless (file-exists-p org-directory)
-    (make-directory org-directory t))
-  (setq org-capture-templates
-	'(("T" "Todo with link" entry
-           (file org-default-todo-file)
-           "* TODO %?\n %U\n Created from: %a\n  %i"
-           :empty-lines 1
-	   :prepend t)
-          ("t" "Todo without link" entry
-           (file org-default-todo-file)
-           "* TODO %?\n  %U"
-           :empty-lines 1
-	   :prepend t))))
+    (make-directory org-directory t)))
+
+(defun my/org-agenda-with-todos ()
+  "Open the agenda and the list of all open TODOs."
+  (interactive)
+  ;; Org's built-in "Agenda and all TODOs" command.
+  (org-agenda nil "n"))
+
+(defun my/org-add-linked-entry (meeting)
+  "Save an agenda entry linked to the Org heading enclosing point.
+If MEETING is non-nil, file a meeting for the current date and time."
+  (let* ((source-buffer (or (buffer-base-buffer) (current-buffer)))
+         (source (buffer-file-name source-buffer)))
+    (unless (and source (derived-mode-p 'org-mode))
+      (user-error "Open a file-backed Org note first"))
+    (require 'org-id)
+    (save-excursion
+      (save-restriction
+        (widen)
+        (when (org-before-first-heading-p)
+          (user-error "Place point on or under an Org heading"))
+        (org-back-to-heading t)
+        (let* ((title (org-get-heading t t t t))
+               (destination (if meeting
+                                (expand-file-name "meetings.org" org-directory)
+                              org-default-todo-file))
+               (timestamp (format-time-string (org-time-stamp-format t (not meeting))))
+               (link (if (and (denote-file-is-in-denote-directory-p source)
+                              (denote-file-has-denoted-filename-p source))
+                         (format "denote:%s::#%s"
+                                 (denote-retrieve-filename-identifier source)
+                                 (denote-link-ol-get-id))
+                       (let ((id (org-id-get-create)))
+                         (org-id-add-location id source)
+                         (concat "id:" id)))))
+          (with-current-buffer source-buffer
+            (save-buffer))
+          (with-current-buffer (find-file-noselect destination)
+            (save-excursion
+              (save-restriction
+                (widen)
+                (atomic-change-group
+                  (goto-char (if meeting (point-max) (point-min)))
+                  (unless meeting
+                    (when (re-search-forward org-heading-regexp nil 'move)
+                      (beginning-of-line)))
+                  (unless (bolp) (insert "\n"))
+                  (unless (or (bobp)
+                              (save-excursion
+                                (forward-line -1)
+                                (looking-at-p "[ \t]*$")))
+                    (insert "\n"))
+                  (insert (if meeting
+                              (format "* %s :meeting:\n" title)
+                            (format "* TODO %s\n" title))
+                          "  " timestamp "\n  "
+                          (org-link-make-string link "Source note") "\n\n")
+                  (save-buffer)))))
+          (message "Added %s to %s" title (file-name-nondirectory destination)))))))
+
+(defun my/org-add-todo ()
+  "Add a TODO linked to the Org heading enclosing point."
+  (interactive)
+  (my/org-add-linked-entry nil))
+
+(defun my/org-add-meeting ()
+  "Add a dated meeting linked to the Org heading enclosing point."
+  (interactive)
+  (my/org-add-linked-entry t))
 
 ;;; Notes (Denote)
 ;; Plain files named <identifier>--<title>__<keywords>.org in `denote-directory'.
@@ -666,6 +737,7 @@
   (denote-known-keywords '("emacs" "work" "reading" "idea" "project"))
   (denote-infer-keywords t)
   (denote-sort-keywords t)
+  (denote-org-store-link-to-heading 'id)
   (denote-rename-buffer-format "%t [%k]")
   (denote-excluded-directories-regexp "\\.git\\|archive")
   (denote-backlinks-display-buffer-action
@@ -675,19 +747,28 @@
   :config
   (denote-rename-buffer-mode 1))
 
-;; Fuzzy search over notes, built on Consult (see `consult-notes-denote-mode').
-(use-package consult-notes
+(use-package denote-journal
   :ensure t
-  :demand t
-  :after (consult denote)
-  :config
-  (consult-notes-denote-mode 1))
+  :after denote
+  :commands (denote-journal-new-entry
+             denote-journal-new-or-existing-entry
+             denote-journal-link-or-create-entry)
+  :hook (calendar-mode . denote-journal-calendar-mode)
+  :custom
+  (denote-journal-directory (expand-file-name "journal" denote-directory))
+  (denote-journal-keyword "journal")
+  (denote-journal-interval 'daily)
+  (denote-journal-title-format 'day-date-month-year))
 
 ;;; Buffer management
 (use-package iflipb
   :ensure t)
 
 ;;; Misc modes
+(use-package pass
+  :ensure t
+  :commands (pass))
+
 (use-package x509-mode
   :ensure t)
 
@@ -736,36 +817,26 @@
 (defvar-keymap my-prefix-note-map
   :doc "My prefix key map for notes (Denote)."
   "n" #'denote
+  "N" #'denote-region
+  "j" #'denote-journal-new-or-existing-entry
+  "J" #'denote-journal-new-entry
+  "m" #'my/org-add-meeting
+  "t" #'my/org-add-todo
+  "i" #'denote-journal-link-or-create-entry
   "o" #'denote-open-or-create
-  "s" #'consult-notes
   "d" #'denote-sort-dired
   "l" #'denote-link
   "L" #'denote-add-links
+  "c" #'denote-link-after-creating
   "b" #'denote-backlinks
-  "f" #'denote-link-find-file
+  "f" #'denote-find-link
   "r" #'denote-rename-file
   "k" #'denote-keywords-add
   "K" #'denote-keywords-remove)
 
-(defun my/capture-todo ()
-  "Capture a todo without a link."
-  (interactive)
-  (org-capture nil "t"))
-
-(defun my/capture-todo-with-link ()
-  "Capture a todo with a link to the current context."
-  (interactive)
-  (org-capture nil "T"))
-
-(defvar-keymap my-prefix-task-map
-  :doc "My prefix key map for tasks (Org)."
-  "a" #'consult-org-agenda
-  "t" #'my/capture-todo
-  "T" #'my/capture-todo-with-link)
-
-(which-key-add-keymap-based-replacements my-prefix-task-map
-  "t" '("Todo without link" . my/capture-todo)
-  "T" '("Todo with link" . my/capture-todo-with-link))
+(which-key-add-keymap-based-replacements my-prefix-note-map
+  "m" '("Add linked meeting" . my/org-add-meeting)
+  "t" '("Add linked TODO" . my/org-add-todo))
 
 (defvar-keymap my-prefix-gptel-map
   :doc "Home-row prefix key map for gptel.")
@@ -774,81 +845,21 @@
   :doc "My prefix key map.
 Its parent is `mode-specific-map' so standard C-c bindings keep working."
   :parent mode-specific-map
+  "a" #'my/org-agenda-with-todos
   "n" my-prefix-note-map
-  "k" my-prefix-task-map
   "l" my-prefix-gptel-map
   "m" (lambda () (interactive) (man (format "3 %s" (thing-at-point 'word t))))
   "o" #'find-file-at-point
   "v" #'project-recompile
   "w" #'my/copy-code-with-location
   ;; "l" obs l is reseved for local-only config
-  "i" #'my/open-in-intellij
-  "b" #'my/switch-to-bb-playground)
+  "i" #'my/open-in-intellij)
 
 (which-key-add-keymap-based-replacements my-prefix-map
   "n" `("note" . ,my-prefix-note-map)
-  "k" `("task" . ,my-prefix-task-map)
   "l" `("gptel" . ,my-prefix-gptel-map))
 
 (keymap-set global-map "C-c" my-prefix-map)
-
-;;; Terminal (Ghostel)
-;; Ghostel is a terminal emulator built on libghostty-vt.  It runs the real
-;; Pi / Claude Code TUIs in a buffer.  The native module is downloaded on first
-;; use after confirmation (`ghostel-module-auto-install').
-(use-package ghostel
-  :ensure t
-  :demand t
-  :custom
-  ;; Keep the native module outside Elpaca's rebuildable package tree.
-  (ghostel-module-directory (expand-file-name "ghostel/" user-emacs-directory))
-  (ghostel-module-auto-install 'ask)
-  ;; Keys Emacs keeps instead of sending to the terminal (semi-char mode).
-  ;; M-o (`other-window'), M-` (side windows), M-g (goto) and M-s (search)
-  ;; stay available inside a terminal.
-  (ghostel-keymap-exceptions
-   '("C-c" "C-x" "C-u" "C-h" "M-x" "M-:" "C-\\" "M-o" "M-`" "M-g" "M-s"))
-  :bind (:map project-prefix-map
-              ("m" . ghostel-project)
-              ("M" . ghostel-project-list-buffers))
-  :config
-  ;; Mode-line count of terminals that are working / need you / are done
-  ;; (reported by agents through OSC 7501).  `ghostel-status-next' jumps to one.
-  (ghostel-status-indicator-mode 1)
-  ;; Offer a project terminal in `project-switch-project'.
-  (with-eval-after-load 'project
-    (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
-    ;; Let `project-kill-buffers' kill the project's terminals too.
-    (add-to-list 'project-kill-buffer-conditions '(derived-mode . ghostel-mode))))
-
-;; Extensions that ship inside the ghostel package.
-(use-package ghostel-eshell
-  :ensure nil
-  :after (ghostel eshell)
-  :config (ghostel-eshell-visual-command-mode 1)) ; vim, htop, ... in Ghostel
-
-(use-package ghostel-comint
-  :ensure nil
-  :after ghostel
-  :config (ghostel-comint-global-mode 1)) ; accurate colours/links in M-x shell
-
-(use-package ghostel-org
-  :ensure nil
-  :after (ghostel org)) ; [[ghostel:~/dir]] links
-
-;; Not enabled: `ghostel-compile-global-mode' and
-;; `ghostel-shell-command-global-mode' reroute every `compile' and
-;; `async-shell-command' into a terminal.  Try them separately.
-
-;; Separate MELPA package from the same repository: Consult picker with preview.
-(use-package consult-ghostel
-  :ensure t
-  :after ghostel
-  :demand t
-  :bind (("C-c t" . consult-ghostel)
-         :map project-prefix-map
-         ("m" . consult-ghostel-project))
-  :config (consult-ghostel-mode 1))
 
 ;;; Window layout
 
@@ -893,76 +904,6 @@ Its parent is `mode-specific-map' so standard C-c bindings keep working."
     (if file
 	(start-process "open-in-ide" nil ide "--line" line "--column" col file)
       (user-error "Buffer is not visiting a file"))))
-
-;;; Clojure
-;; override from local_only using
-;; (setq my/bb-playground-initial-content
-;;       (concat
-;;        ";; Local Babashka Playground\n\n"
-;;        "(ns my.scratch)\n"
-;;        "(println :hello)\n"))
-(defvar my/bb-playground-initial-content
-  (concat
-   ";; Babashka Playground\n\n"
-   "(ns bb-malli\n  (:require [babashka.deps :as deps]))\n"
-   "(deps/add-deps '{:deps {metosin/malli {:mvn/version \"0.9.0\"}}})\n"
-   "(require '[malli.core :as malli])\n\n"
-   ";; Your code here\n")
-  "Default content inserted into *bb-playground*.")
-(use-package cider
-  :ensure t
-  :if (or (executable-find "clj") (executable-find "bb"))
-  :defer t ; cider hooks itself into clojure-mode through its autoloads
-  ;; Defined in :preface so the commands exist before cider is loaded.
-  :preface
-  (defun my/cider-jack-in-babashka (&optional project-dir)
-    "Start a utility CIDER REPL backed by Babashka, not related to a
-specific project."
-    (interactive)
-    (require 'cider)
-    (when (get-buffer "*babashka-repl*")
-      (kill-buffer "*babashka-repl*"))
-    (when (get-buffer "*bb-playground*")
-      (kill-buffer "*bb-playground*"))
-    (let ((project-dir (or project-dir user-emacs-directory)))
-      (nrepl-start-server-process
-       project-dir
-       "bb --nrepl-server 0"
-       (lambda (server-buf)
-	 (set-process-query-on-exit-flag
-          (get-buffer-process server-buf) nil)
-	 (cider-nrepl-connect
-          (list :repl-buffer server-buf
-		:repl-type 'clj
-		:host (plist-get nrepl-endpoint :host)
-		:port (plist-get nrepl-endpoint :port)
-		:session-name "babashka"
-		:repl-init-function (lambda ()
-				      (setq-local cljr-suppress-no-project-warning t
-                                                  cljr-suppress-middleware-warnings t
-                                                  process-query-on-exit-flag nil)
-				      (set-process-query-on-exit-flag
-				       (get-buffer-process (current-buffer)) nil)
-				      (rename-buffer "*babashka-repl*")
-				      ;; Create and link playground buffer
-				      (let ((playground-buffer (get-buffer-create "*bb-playground*")))
-					(with-current-buffer playground-buffer
-                                          (clojure-mode)
-					  (insert my/bb-playground-initial-content)
-					  (goto-char (point-max)) ; Move cursor to end
-                                          (sesman-link-with-buffer playground-buffer '("babashka")))
-					(switch-to-buffer playground-buffer)))))))))
-  (defun my/switch-to-bb-playground ()
-    "Switch to *bb-playground* buffer if it exists, otherwise start babashka REPL and switch to playground."
-    (interactive)
-    (unless (executable-find "bb")
-      (user-error "Babashka (bb) is not installed"))
-    (if (get-buffer "*bb-playground*")
-	(switch-to-buffer "*bb-playground*")
-      (my/cider-jack-in-babashka)))
-  :custom
-  (cider-jack-in-default 'babashka)
-  (cider-repl-pop-to-buffer-on-connect nil))
 
 ;;; AI - gptel
 (use-package gptel

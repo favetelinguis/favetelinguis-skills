@@ -234,6 +234,8 @@
   (xterm-set-window-title t)
   ;; Silence "When done with this frame, type C-x 5 0" on emacsclient connect.
   (server-client-instructions nil)
+  ;; Keep other TTY emacsclient frames usable during recursive edits/minibuffer.
+  (multiple-terminals-merge-keyboards t)
   ;; Use the system clipboard for kill/yank (backed by `xclip-mode' in TTY frames).
   (select-enable-clipboard t)
   (select-enable-primary nil)

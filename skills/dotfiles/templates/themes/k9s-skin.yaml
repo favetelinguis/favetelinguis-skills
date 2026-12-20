@@ -1,0 +1,91 @@
+# Modus Operandi Tinted skin for k9s
+# Ported from Protesilaos's Modus Operandi Tinted / Ghostty palette
+
+k9s:
+  body:
+    fgColor: '#000000'
+    bgColor: '#fbf7f0'
+    logoColor: '#0031a9'
+  prompt:
+    fgColor: '#000000'
+    bgColor: '#efe9dd'
+    suggestColor: '#005e8b'
+  info:
+    fgColor: '#595959'
+    sectionColor: '#193668'
+  help:
+    fgColor: '#000000'
+    bgColor: '#fbf7f0'
+    keyColor: '#0031a9'
+    numKeyColor: '#721045'
+    sectionColor: '#005e8b'
+  dialog:
+    fgColor: '#000000'
+    bgColor: '#efe9dd'
+    buttonFgColor: '#fbf7f0'
+    buttonBgColor: '#595959'
+    buttonFocusFgColor: '#fbf7f0'
+    buttonFocusBgColor: '#0031a9'
+    labelFgColor: '#193668'
+    fieldFgColor: '#000000'
+  frame:
+    border:
+      fgColor: '#9f9690'
+      focusColor: '#0031a9'
+    menu:
+      fgColor: '#000000'
+      keyColor: '#0031a9'
+      numKeyColor: '#721045'
+    crumbs:
+      fgColor: '#000000'
+      bgColor: '#dfd5cf'
+      activeColor: '#c9b9b0'
+    status:
+      newColor: '#005e8b'
+      modifyColor: '#0031a9'
+      addColor: '#006800'
+      pendingColor: '#884900'
+      errorColor: '#a60000'
+      highlightColor: '#6f5500'
+      killColor: '#a60000'
+      completedColor: '#595959'
+    title:
+      fgColor: '#193668'
+      bgColor: '#fbf7f0'
+      highlightColor: '#0031a9'
+      counterColor: '#005e8b'
+      filterColor: '#721045'
+  views:
+    charts:
+      bgColor: '#fbf7f0'
+      defaultDialColor: '#0031a9'
+      dialTextColor: '#000000'
+      resourceColor: '#005e8b'
+      cpuColor: '#884900'
+      memColor: '#006800'
+    table:
+      fgColor: '#000000'
+      bgColor: '#fbf7f0'
+      cursorFgColor: '#000000'
+      cursorBgColor: '#c9b9b0'
+      markColor: '#721045'
+      header:
+        fgColor: '#193668'
+        bgColor: '#efe9dd'
+        sorterColor: '#0031a9'
+    xray:
+      fgColor: '#000000'
+      bgColor: '#fbf7f0'
+      cursorColor: '#c9b9b0'
+      graphicColor: '#005e8b'
+      showIcons: false
+    yaml:
+      keyColor: '#721045'
+      colonColor: '#595959'
+      valueColor: '#000000'
+    logs:
+      fgColor: '#000000'
+      bgColor: '#fbf7f0'
+      indicator:
+        fgColor: '#fbf7f0'
+        bgColor: '#0031a9'

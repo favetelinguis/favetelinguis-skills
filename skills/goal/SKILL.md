@@ -27,7 +27,7 @@ Established techniques, used by name. Each line carries only how this skill appl
 
 The brief is a single issue on this repo's issue tracker, labelled `goal:brief`, titled `Goal: <short goal title>`, with the body in [GOAL-BRIEF-FORMAT.md](GOAL-BRIEF-FORMAT.md). It is the canonical record of the goal: assets made for it (research findings, a questionnaire) are linked from the issue.
 
-**Where the brief, its links, and its assets physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-skills-with-beads`. Consult the tracker doc's "Goal operations" section for how _this_ repo expresses them.
+**Where the brief, its links, and its assets physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`. Consult the tracker doc's "Goal operations" section for how _this_ repo expresses them.
 
 An **open** brief is a goal still being settled: a session is under way, or theirs decisions wait on their owners. A **closed** brief is a settled goal, and the design flow works from it.
 

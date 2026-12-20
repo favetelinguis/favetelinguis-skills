@@ -49,18 +49,6 @@
   ;; Enable use-package :ensure support for Elpaca.
   (elpaca-use-package-mode))
 
-;; A daemon started by launchd (macOS) or systemd (Linux) does not inherit the
-;; login shell environment, so import it.  Started from a shell it already has it.
-(use-package exec-path-from-shell
-  :ensure t
-  :config
-  (when (daemonp)
-    (dolist (var '("NIRI_SOCKET"
-		   "OPENAI_API_KEY"
-		   "TAVILY_API_KEY"))
-      (add-to-list 'exec-path-from-shell-variables var))
-    (exec-path-from-shell-initialize)))
-
 ;;; Update builtins
 ;; Magit tracks transient closely, so keep a newer copy than the built-in one.
 (use-package transient
@@ -96,8 +84,8 @@
   
   :bind (:map my-override-mode-map
               ("M-q" . iflipb-kill-buffer)
-              ("M-j" . iflipb-next-buffer)
-              ("M-k" . iflipb-previous-buffer)
+              ("M-j" . iflipb-previous-buffer)
+              ("M-l" . iflipb-next-buffer)
               ("C-M-j" . consult-recent-file))
   
   :config
@@ -124,6 +112,7 @@
 	("M-g O" . ff-find-other-file-other-window)
 	("M-`" . window-toggle-side-windows)
 	("M-o" . other-window)
+	("M-O" . (lambda () (interactive) (other-window -1)))
 	)
   :config
   (recentf-mode 1)
@@ -631,6 +620,24 @@
   ;; (keymap-set consult-narrow-map (concat consult-narrow-key " ?") #'consult-narrow-help)
   )
 
+(use-package dired
+  :ensure nil
+  :custom
+  (dired-kill-when-opening-new-dired-buffer t))
+
+(use-package consult-zoxide
+  :ensure t
+  :demand t
+  :config
+  (consult-zoxide-track-mode 1)
+  (defun my/dired-zoxide-jump (&optional include-dead)
+    "Jump to a zoxide directory, replacing the current Dired buffer."
+    (interactive "P")
+    (find-alternate-file (consult-zoxide-read nil include-dead)))
+  ;; Replaces `dired-goto-file' so `j' matches your shell zoxide alias.
+  (with-eval-after-load 'dired
+    (keymap-set dired-mode-map "j" #'my/dired-zoxide-jump)))
+
 ;;; Tasks (Org)
 ;; Built-in Org; loaded on first use through its autoloads.
 (use-package org
@@ -833,16 +840,13 @@ If MEETING is non-nil, file a meeting for the current date and time."
   "m" '("Add linked meeting" . my/org-add-meeting)
   "t" '("Add linked TODO" . my/org-add-todo))
 
-(defvar-keymap my-prefix-gptel-map
-  :doc "Home-row prefix key map for gptel.")
-
 (defvar-keymap my-prefix-map
   :doc "My prefix key map.
 Its parent is `mode-specific-map' so standard C-c bindings keep working."
   :parent mode-specific-map
   "a" #'my/org-agenda-with-todos
+  "j" #'consult-zoxide
   "n" my-prefix-note-map
-  "l" my-prefix-gptel-map
   "m" (lambda () (interactive) (man (format "3 %s" (thing-at-point 'word t))))
   "o" #'find-file-at-point
   "v" #'project-recompile
@@ -851,8 +855,7 @@ Its parent is `mode-specific-map' so standard C-c bindings keep working."
   "i" #'my/open-in-intellij)
 
 (which-key-add-keymap-based-replacements my-prefix-map
-  "n" `("note" . ,my-prefix-note-map)
-  "l" `("gptel" . ,my-prefix-gptel-map))
+  "n" `("note" . ,my-prefix-note-map))
 
 (keymap-set global-map "C-c" my-prefix-map)
 
@@ -899,46 +902,6 @@ Its parent is `mode-specific-map' so standard C-c bindings keep working."
     (if file
 	(start-process "open-in-ide" nil ide "--line" line "--column" col file)
       (user-error "Buffer is not visiting a file"))))
-
-;;; AI - gptel
-(use-package gptel
-  :ensure t
-  :preface
-  ;; These commands do not have upstream autoloads and live outside gptel.el.
-  (autoload 'gptel-context-remove-all "gptel-context" nil t)
-  (autoload 'gptel-abort "gptel-request" nil t)
-  :bind
-  (:map my-prefix-gptel-map
-        ("m" . gptel-menu)
-        ("s" . gptel-send)
-        ("l" . gptel)
-        ("r" . gptel-rewrite)
-        ("a" . gptel-add)
-        ("f" . gptel-add-file)
-        ("k" . gptel-context-remove-all)
-        ("x" . gptel-abort))
-  :config
-  (defun my/pi-agent-openrouter-api-key ()
-    "Return the OpenRouter API key from pi agent's auth.json.
-
-This reuses the same key configured for the pi coding agent
-\(see ~/.pi/agent/auth.json) instead of duplicating it in this config."
-    (let ((auth-file (expand-file-name "~/.pi/agent/auth.json")))
-      (if (file-exists-p auth-file)
-          (let-alist (json-read-file auth-file)
-            (or .openrouter.key
-                (user-error "No openrouter key found in %s" auth-file)))
-        (user-error "pi agent auth file not found: %s" auth-file))))
-
-  (setq gptel-backend
-        (gptel-make-openai "OpenRouter"
-          :host "openrouter.ai"
-          :endpoint "/api/v1/chat/completions"
-          :stream t
-          :key #'my/pi-agent-openrouter-api-key
-          :request-params '(:reasoning (:effort "low"))
-          :models '(openai/gpt-6-luna))
-        gptel-model 'openai/gpt-6-luna))
 
 ;; Load local_only config if present important this comes last so i can override
 ;; Patterns to use in extensions

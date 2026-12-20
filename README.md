@@ -10,16 +10,15 @@ Personal skills, plus the upstream skills they build on, installed into `~/.agen
 
 Matt's upstream skills own the core development loop (`grill-with-docs` -> `to-spec` -> `to-tickets` -> `implement` / `tdd` -> `code-review` -> `retro`). The personal skills in [skills/](./skills) fill in personal tooling around it. Installed:
 
-- **[dotfiles](./skills/dotfiles/SKILL.md)**: Install the bundled default Emacs configuration on this machine.
+- **[dotfiles](./skills/dotfiles/SKILL.md)**: System-agnostic guide to reproduce one, several, or all personal tools, configs, and workflows (terminal-first CLI/TUI stack, 3-layer Niri/Herdr/Emacs keybindings, ZSA Voyager firmware, Modus Operandi Tinted theme, Zen Browser) on any machine.
 - **[goal](./skills/goal/SKILL.md)**: Before any design, find the real goal behind an ask with goal-oriented RE (5 Whys, KAOS goal patterns, OR-refinement, obstacle analysis), research existing work and routes, and publish a goal brief on the tracker (runs before `grill-with-docs` or `wayfinder`).
 - **[explain-diff](./skills/explain-diff/SKILL.md)**: Explain a diff or PR in your own words, get grilled until your model matches the code, and leave with review comments. Its blind reviewer runs `code-review` (complements `code-review` and `grilling`).
 - **[setup-llm-wiki](./skills/setup-llm-wiki/SKILL.md)**: Set up Karpathy's LLM wiki pattern with raw sources, a maintained wiki, self-contained agent instructions, a strict file format, and a human README.
-- **[zsa-voyager](./skills/zsa-voyager/SKILL.md)**: Update, build (Oryx + custom QMK via `favetelinguis/voyager-keymap`), and flash the wired ZSA Voyager with `zapp`.
-- **[setup-matt-skills-with-beads](./skills/setup-matt-skills-with-beads/SKILL.md)**: Configure a repo for the engineering skills with a personal beads_rust (`br`) tracker kept out of git, wired through one block in the global `AGENTS.md` (replaces `setup-matt-pocock-skills`).
 
-Parked (kept in the repo, commented out in `skills.conf`, not installed). They were a production check that `explain-diff` used to run; nothing calls them now, and their descriptions still assume that wiring, so update the descriptions before linking any of them again:
+Parked (kept in the repo, commented out in `skills.conf`, not installed):
 
-- **[production-readiness-check](./skills/production-readiness-check/SKILL.md)**: An independent copy of upstream `code-review` with Production and Integration axes: documented standards, the originating spec, production readiness (via `infra-and-deploy` and `observability`), and, when the diff touches an external integration, integration resilience (via `external-integration-design`).
+- **[setup-matt-skills-with-beads](./skills/setup-matt-skills-with-beads/SKILL.md)**: Configure a repo for the engineering skills with a personal beads_rust (`br`) tracker kept out of git, wired through one block in the global `AGENTS.md` (replaced by upstream `setup-matt-pocock-skills`).
+- **[production-readiness-check](./skills/production-readiness-check/SKILL.md)**: An independent copy of upstream `code-review` with Production and Integration axes: documented standards, the originating spec, production readiness (via `infra-and-deploy` and `observability`), and, when the diff touches an external integration, integration resilience (via `external-integration-design`). (Nothing calls this or the three reference skills below since `explain-diff` moved to `code-review`; update their descriptions before linking any of them again.)
 - **[external-integration-design](./skills/external-integration-design/SKILL.md)**: Design resilient integrations with external systems and providers.
 - **[infra-and-deploy](./skills/infra-and-deploy/SKILL.md)**: Trace app-to-infrastructure chains across Helm, Kubernetes, AWS, Azure, Terraform, Bicep, Docker, and CI/CD, and surface what only a live deploy can verify.
 - **[observability](./skills/observability/SKILL.md)**: Instrument production code with structured logging, RED and USE metrics, OpenTelemetry tracing, symptom-based alerts, and runbooks.
@@ -28,7 +27,7 @@ Parked (kept in the repo, commented out in `skills.conf`, not installed). They w
 
 | Upstream stage | Matt's skills | How `favetelinguis` complements it |
 |---|---|---|
-| **Setup & Tracker** | `setup-matt-pocock-skills`, `triage`, `wayfinder` | `setup-matt-skills-with-beads` replaces upstream setup: a personal `.beads/` excluded through `.git/info/exclude`, and a beads tracker doc adding `discovered-from`, `--external-ref`, native acceptance criteria, priority, and defer |
+| **Setup & Tracker** | `setup-matt-pocock-skills`, `triage`, `wayfinder` | Unchanged: upstream setup configures the repo's issue tracker, triage labels, and domain docs |
 | **Goal** | (none) | `goal` runs first: it turns a raw ask into a goal brief (goal, chosen route, obstacles, open questions with owners) that `grill-with-docs`, `wayfinder`, or `to-questionnaire` picks up |
 | **Spec & Slices** | `grill-with-docs`, `to-spec`, `to-tickets` | Unchanged: specs and tickets stay focused on behaviour |
 | **Build** | `implement`, `tdd`, `codebase-design`, `wizard` | Unchanged: the implementer stays lean and focused on code |
@@ -56,10 +55,10 @@ The same script links the executables listed in its `scripts` array from [script
 
 Tools are installed with [mise](https://mise.jdx.dev). The personal config lives at `~/.config/mise/config.toml`, outside this repository. Every tool is set to `"latest"`, so `mise install` fetches the newest release.
 
-Two tools in that config come from GitHub releases:
+Two Beads tools in that config come from GitHub releases:
 
 - **[beads_rust](https://github.com/Dicklesworthstone/beads_rust)** (`"github:Dicklesworthstone/beads_rust"`) installs the `br` binary. It is the Rust port of Beads, and it is the Beads backend these skills use in place of `bd`.
-- **[abacus](https://github.com/chrisedwards/abacus)** (`"github:chrisedwards/abacus"`) installs the `abacus` terminal UI. It shows a Beads database as a tree. It reads both `bd` and `br` projects.
+- **[beads_viewer](https://github.com/Dicklesworthstone/beads_viewer)** (`"github:Dicklesworthstone/beads_viewer"`) installs the `bv` terminal UI for browsing Beads projects (also available in Herdr's TUI launcher).
 
 Common commands:
 
@@ -70,8 +69,6 @@ mise prune     # remove installed versions that the config no longer uses
 ```
 
 `mise prune` removes every installed tool that is not in the config. Run `mise prune --dry-run` first to see what it would remove.
-
-The Herdr shortcut `prefix+f` (cmd 9) opens an `abacus` tab in the active pane's folder. If the tab already exists, it focuses that tab instead.
 
 ## License
 

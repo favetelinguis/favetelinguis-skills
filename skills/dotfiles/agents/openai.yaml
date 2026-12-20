@@ -1,5 +1,5 @@
 interface:
   display_name: "Dotfiles"
-  short_description: "Install personal dotfiles"
+  short_description: "System-agnostic setup for personal tools, configs, and workflows"
 policy:
   allow_implicit_invocation: false

@@ -14,6 +14,7 @@ Matt's upstream skills own the core development loop (`grill-with-docs` -> `to-s
 - **[goal](./skills/goal/SKILL.md)**: Before any design, find the real goal behind an ask with goal-oriented RE (5 Whys, KAOS goal patterns, OR-refinement, obstacle analysis), research existing work and routes, and publish a goal brief on the tracker (runs before `grill-with-docs` or `wayfinder`).
 - **[explain-diff](./skills/explain-diff/SKILL.md)**: Explain a diff or PR in your own words, get grilled until your model matches the code, and leave with review comments. Its blind reviewer runs `code-review` (complements `code-review` and `grilling`).
 - **[setup-llm-wiki](./skills/setup-llm-wiki/SKILL.md)**: Set up Karpathy's LLM wiki pattern with raw sources, a maintained wiki, self-contained agent instructions, a strict file format, and a human README.
+- **[zsa-voyager](./skills/zsa-voyager/SKILL.md)**: Update, build (Oryx + custom QMK via `favetelinguis/voyager-keymap`), and flash the wired ZSA Voyager with `zapp`.
 - **[setup-matt-skills-with-beads](./skills/setup-matt-skills-with-beads/SKILL.md)**: Configure a repo for the engineering skills with a personal beads_rust (`br`) tracker kept out of git, wired through one block in the global `AGENTS.md` (replaces `setup-matt-pocock-skills`).
 
 Parked (kept in the repo, commented out in `skills.conf`, not installed). They were a production check that `explain-diff` used to run; nothing calls them now, and their descriptions still assume that wiring, so update the descriptions before linking any of them again:

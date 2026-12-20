@@ -14,7 +14,7 @@ Linux Wayland desktops only. Skip this module on macOS, X11-only, or headless ho
 
 Ask before installing packages. Arch Linux package names are listed below; map to equivalent packages on Fedora/Debian/Ubuntu.
 
-- **Compositor and Wayland stack**: `niri`, `fuzzel`, `mako`, `swaylock`, `swayidle`, `wl-clipboard`, `cliphist`, `wtype`, `libnotify`, `xwayland-satellite`, `xdg-desktop-portal-gnome`, `xdg-utils`, `wayland-protocols`
+- **Compositor and Wayland stack**: `niri`, `fuzzel`, `mako`, `swaylock`, `swayidle`, `brightnessctl`, `wl-clipboard`, `cliphist`, `wtype`, `libnotify`, `xwayland-satellite`, `xdg-desktop-portal-gnome`, `xdg-utils`, `wayland-protocols`
 - **Fonts**: `ttf-jetbrains-mono`, `ttf-jetbrains-mono-nerd`
 - **Audio (PipeWire)**: `pipewire`, `pipewire-alsa`, `pipewire-jack`, `pipewire-pulse`, `wireplumber`, `gst-plugin-pipewire`
 - **Mail (optional)**: `thunderbird`
@@ -36,27 +36,28 @@ Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG
 - **`${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/fuzzel.ini`**:
   ```ini
   [colors]
-  background=3f3f3fdd
-  text=dcdcccff
-  prompt=dfaf8fff
-  placeholder=7f9f7fff
-  input=dcdcccff
-  match=8cd0d3ff
-  selection=8cd0d3ff
-  selection-text=1f2b2bff
-  selection-match=294f32ff
-  counter=7f9f7fff
-  border=8cd0d3ff
+  background=fbf7f0f2
+  text=000000ff
+  prompt=193668ff
+  placeholder=9f9690ff
+  input=000000ff
+  match=0031a9ff
+  selection=dfd5cfff
+  selection-text=000000ff
+  selection-match=0031a9ff
+  counter=595959ff
+  border=193668ff
   ```
 - **`${XDG_CONFIG_HOME:-$HOME/.config}/mako/config`**:
   ```ini
   sort=-time
   layer=overlay
-  background-color=#3f3f3f
+  background-color=#fbf7f0
+  text-color=#000000
   width=300
   height=110
   border-size=2
-  border-color=#8cd0d3
+  border-color=#193668
   border-radius=15
   icons=0
   max-icon-size=64
@@ -65,35 +66,35 @@ Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG
   font=monospace 10
 
   [urgency=low]
-  border-color=#7f9f7f
+  border-color=#c2bcb5
 
   [urgency=normal]
-  border-color=#dfaf8f
+  border-color=#884900
 
   [urgency=high]
-  border-color=#cc9393
+  border-color=#a60000
   default-timeout=0
   ```
 - **`${XDG_CONFIG_HOME:-$HOME/.config}/swaylock/config`**:
   ```ini
-  color=3f3f3f
-  inside-color=3f3f3fcc
-  ring-color=dca3a3
-  line-color=3f3f3f
-  key-hl-color=8cd0d3
-  bs-hl-color=cc9393
+  color=efe9dd
+  inside-color=fbf7f0e6
+  ring-color=193668
+  line-color=c2bcb5
+  key-hl-color=0031a9
+  bs-hl-color=a60000
   separator-color=00000000
-  inside-ver-color=3f3f3fcc
-  ring-ver-color=7f9f7f
-  inside-wrong-color=3f3f3fcc
-  ring-wrong-color=dca3a3
-  inside-clear-color=3f3f3fcc
-  ring-clear-color=dfaf8f
-  text-color=dcdccc
-  text-ver-color=dcdccc
-  text-wrong-color=cc9393
-  text-clear-color=dcdccc
-  text-caps-lock-color=f0dfaf
+  inside-ver-color=fbf7f0e6
+  ring-ver-color=006800
+  inside-wrong-color=fbf7f0e6
+  ring-wrong-color=a60000
+  inside-clear-color=fbf7f0e6
+  ring-clear-color=884900
+  text-color=000000
+  text-ver-color=006800
+  text-wrong-color=a60000
+  text-clear-color=884900
+  text-caps-lock-color=6f5500
   ```
 
 ### 3. Session environment, GTK, Fonts, and Default Apps
@@ -122,6 +123,10 @@ Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG
   gtk-sound-theme-name=ocean
   gtk-theme-name=Breeze
   ```
+- **Desktop color-scheme portal hint** (for browsers, Electron, and Qt apps):
+  ```bash
+  gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+  ```
 - **XWayland GTK settings** (`${XDG_CONFIG_HOME:-$HOME/.config}/xsettingsd/xsettingsd.conf`, optional):
   ```ini
   Gtk/EnableAnimations 0
@@ -141,5 +146,6 @@ Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG
 ## Verify
 
 - `niri validate` exits `0` against `~/.config/niri/config.kdl`.
+- `brightnessctl --list` sees a backlight device on laptops (used by Niri brightness keybindings).
 - `fc-match "JetBrains Mono"` resolves JetBrains Mono.
 - `systemctl --user is-enabled pipewire.socket pipewire-pulse.socket wireplumber.service` reports `enabled`.

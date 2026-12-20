@@ -1,6 +1,7 @@
 onboarding = false
 
 [theme]
+# Base preset is overridden by [theme.custom] (Modus Operandi Tinted) below.
 name = "solarized-light"
 auto_switch = false
 

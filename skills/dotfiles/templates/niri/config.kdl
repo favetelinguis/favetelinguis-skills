@@ -307,7 +307,7 @@ input {
 layout {
     always-center-single-column
     gaps 10
-    background-color "#3F3F3F"
+    background-color "#efe9dd"
     center-focused-column "never"
     preset-column-widths {
         proportion 0.5
@@ -319,32 +319,32 @@ layout {
     border {
         off
         width 2
-        active-color "#7F9F7F"
-        inactive-color "#3F3F3F"
-        urgent-color "#CC9393"
+        active-color "#193668"
+        inactive-color "#c2bcb5"
+        urgent-color "#a60000"
     }
     shadow {
         softness 30
         spread 5
         offset x=0 y=5
-        color "#00000070"
+        color "#59595930"
     }
     tab-indicator {
-        active-color "#7F9F7F"
-        inactive-color "#3a5f3a"
-        urgent-color "#CC9393"
+        active-color "#193668"
+        inactive-color "#c2bcb5"
+        urgent-color "#a60000"
         position "left"
     }
     insert-hint {
-        color "#7F9F7F80"
+        color "#0031a940"
     }
     struts {
 
     }
     focus-ring {
-        active-color "#7F9F7F"
-        inactive-color "#3F3F3F"
-        urgent-color "#CC9393"
+        active-color "#193668"
+        inactive-color "#c2bcb5"
+        urgent-color "#a60000"
         width 2
     }
 }

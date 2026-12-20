@@ -1,0 +1,74 @@
+onboarding = false
+
+[theme]
+name = "solarized-light"
+auto_switch = false
+
+# Modus Operandi Tinted
+[theme.custom]
+panel_bg = "#fbf7f0"
+sidebar_bg = "#efe9dd"
+active_row_bg = "#dfd5cf"
+selection_bg = "#c9b9b0"
+surface_dim = "#efe9dd"
+surface0 = "#e0d4ce"
+surface1 = "#dfd5cf"
+overlay0 = "#9f9690"
+overlay1 = "#78706a"
+text = "#000000"
+subtext0 = "#595959"
+accent = "#0031a9"
+blue = "#0031a9"
+teal = "#005f5f"
+green = "#006800"
+yellow = "#6f5500"
+peach = "#884900"
+red = "#a60000"
+mauve = "#531ab6"
+
+[terminal]
+default_shell = "/bin/bash"
+
+[ui]
+agent_panel_sort = "spaces"
+status_indicators = "symbols"
+prompt_new_workspace_name = true
+
+[ui.sound]
+enabled = false
+
+[keys]
+# Matches Ghostty's Ctrl-T prefix (\x14)
+prefix = "ctrl+t"
+cycle_pane_next = "prefix+o"
+move_tab_previous = "prefix+<"
+move_tab_next = "prefix+>"
+open_worktree = "prefix+shift+u"
+previous_workspace = "prefix+{"
+next_workspace = "prefix+}"
+
+[[keys.command]]
+key = "prefix+shift+o"
+type = "shell"
+description = "rotate panes in current tab"
+command = '''
+set -- $(herdr pane layout ${HERDR_ACTIVE_PANE_ID:+--pane "$HERDR_ACTIVE_PANE_ID"} | jq -r '.result.layout.panes[].pane_id')
+[ $# -lt 2 ] && exit 0
+first=$1; shift
+for p in "$@"; do
+  herdr pane swap --source-pane "$first" --target-pane "$p" >/dev/null
+done
+'''
+
+[[keys.command]]
+key = "prefix+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+
+[[keys.command]]
+key = "prefix+space"
+type = "popup"
+command = 'exec "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/tui-launcher.sh"'
+description = "TUI launcher"
+width = "40%"
+height = "35%"

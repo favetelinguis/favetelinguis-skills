@@ -14,8 +14,7 @@ All TUI tools align with the terminal-first approach and the Modus Operandi Tint
 ## Install
 
 Ask before installing packages:
-- **`k9s`**: via `mise` (see [`packages-and-mise.md`](packages-and-mise.md)).
-- **`btop`**: OS package manager (`pacman -S btop`, `brew install btop`, `apt install btop`, `dnf install btop`).
+- **`k9s` and `btop`**: via `mise` (see [`packages-and-mise.md`](packages-and-mise.md)).
 - **Linux TUIs**:
   - Arch Linux: `sudo pacman -S wiremix bluetui` and `yay -S netpala` (AUR).
   - Other Linux distros: install via Cargo (`cargo install wiremix bluetui netpala`) or distro packages where available.

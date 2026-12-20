@@ -24,12 +24,10 @@ Install only what the agreed scope needs. Ask before invoking the system package
 | Purpose | Arch (`pacman`) | macOS (`brew`) | Debian / Ubuntu (`apt`) | Fedora (`dnf`) |
 |---|---|---|---|---|
 | Core VCS & build | `git base-devel clang` | `git` (Xcode CLT) | `git build-essential clang` | `git @development-tools clang` |
-| Tree-sitter CLI | `tree-sitter-cli` | `tree-sitter-cli` | `cargo`/`npm` or distro pkg | `tree-sitter-cli` |
-| Docs & help | `man-db man-pages tealdeer` | `tealdeer` | `man-db manpages tealdeer` | `man-db man-pages tealdeer` |
+| Docs & help | `man-db man-pages` | (built-in `man`) | `man-db manpages` | `man-db man-pages` |
 | Network & transfer | `aria2 wget unzip` | `aria2 wget unzip` | `aria2 wget unzip` | `aria2 wget unzip` |
-| Terminal & debug | `rlwrap strace btop` | `rlwrap btop` | `rlwrap strace btop` | `rlwrap strace btop` |
+| Terminal & debug | `rlwrap strace` | `rlwrap` | `rlwrap strace` | `rlwrap strace` |
 | Password store | `pass` | `pass` | `pass` | `pass` |
-| KDL formatting | `kdlfmt` | `cargo install kdlfmt` | `cargo install kdlfmt` | `cargo install kdlfmt` |
 | Containers & VPN | `docker docker-compose tailscale` | OrbStack / Docker Desktop, `tailscale` | `docker.io docker-compose-plugin`, Tailscale repo | `docker-cli docker-compose`, Tailscale repo |
 
 ### 3. `mise` tools
@@ -48,10 +46,12 @@ jbang = "latest"
 quarkus = "latest"
 rust = { version = "stable", components = ["rust-analyzer", "rust-src"] }
 cargo-binstall = "latest"
+cargo-dist = "latest"
 uv = "latest"
 ruff = "latest"
 ty = "latest"
 prettier = "latest"
+"github:hougesen/kdlfmt" = "latest"
 "npm:typescript-language-server" = "latest"
 
 # Forges and code workflow
@@ -69,9 +69,11 @@ gh = "latest"
 "github:sharkdp/fd" = "latest"
 "github:ajeetdsouza/zoxide" = "latest"
 tokei = "latest"
+btop = "latest"
 
 # Agents and Java code indexing
 "npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:openclaw" = "latest"
 "github:slgobinath/java-index" = "latest"
 
 # Kubernetes and secrets
@@ -89,15 +91,8 @@ minimum_release_age_excludes = [
 ]
 ```
 
-### 4. Cargo extras (optional)
-
-When Rust tooling is selected and the user wants mutation testing or release tooling:
-- `cargo binstall cargo-mutants`
-- `cargo binstall cargo-dist` (provides `dist`)
-
 ## Configure & adapt
 
-- **User-local npm prefix**: if `npm` is used for any global package, configure `~/.npmrc` with `prefix=<resolved $HOME>/.local/npm` (never hardcode another user's path) so global installs never require root. Ensure `$HOME/.local/npm/bin` is on `PATH` (see [`shell.md`](shell.md)).
 - **Existing `mise` config**: merge missing entries into `${XDG_CONFIG_HOME:-$HOME/.config}/mise/config.toml` instead of replacing host-specific pins.
 - **SOPS age keys**: do not copy keys; remind the user to provision `${XDG_CONFIG_HOME:-$HOME/.config}/sops/age/keys.txt` manually if they decrypt SOPS files.
 

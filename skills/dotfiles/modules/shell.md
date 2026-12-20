@@ -20,9 +20,8 @@ Inspect existing rc/profile files first and merge missing sections without dupli
 
 Add these entries in order when their directories exist or will be used, deduplicating against existing `PATH`:
 1. Prepend `$HOME/.local/share/mise/shims` (or `${XDG_DATA_HOME:-$HOME/.local/share}/mise/shims`)
-2. Prepend `$HOME/.local/npm/bin`
-3. Prepend `$HOME/.local/bin`
-4. Append `$HOME/.local/share/JetBrains/Toolbox/scripts` (on macOS: `$HOME/Library/Application Support/JetBrains/Toolbox/scripts`)
+2. Prepend `$HOME/.local/bin`
+3. Append `$HOME/.local/share/JetBrains/Toolbox/scripts` (on macOS: `$HOME/Library/Application Support/JetBrains/Toolbox/scripts`)
 
 On Bash, place login `PATH` setup in `~/.bash_profile` and source `~/.bashrc` if it exists. On Zsh, place login `PATH` in `~/.zprofile`. On Fish, use `fish_add_path`.
 

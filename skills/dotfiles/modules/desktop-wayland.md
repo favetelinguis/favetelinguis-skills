@@ -23,25 +23,13 @@ Ask before installing packages. Arch Linux package names are listed below; map t
 
 ### 1. Niri (`~/.config/niri/config.kdl`)
 
-Niri owns **Layer 1 (`Mod` / `Super`)** of the 3-layer keybinding model: right-hand inverted-T (`I`/`J`/`K`/`L`) for columns and workspaces, keeping `Hyper` (Herdr) and `Ctrl`/`Meta` (Emacs) completely collision-free.
+Niri owns **Layer 1 (`Mod` / `Super`)** of the 3-layer keybinding model: right-hand inverted-T (`I`/`J`/`K`/`L`) for columns and workspaces, keeping `Hyper` (Herdr) and `Ctrl`/`Meta` (Emacs) collision-free.
 
-- **Monitor outputs**: never hardcode `eDP-1` or monitor geometry. Omit `output` blocks on a fresh machine, or inspect live outputs with `niri msg outputs` and add host-specific `output` blocks interactively.
-- **Keyboard layout**: configure `us,se` toggled via `grp:shifts_toggle` (ask the user if they want a different secondary layout).
-- **Bindings and layout**:
-  - `Mod+Space` -> `fuzzel`, `Mod+Alt+L` -> `swaylock`, `Mod+O` -> `toggle-overview`, `Shift+Mod+Q` -> `close-window`
-  - `Mod+H` -> `voxtype record toggle`, `Mod+Shift+H` -> `voxtype record cancel` (when Voxtype is installed)
-  - `Mod+J`/`Mod+L` focus columns (`Shift` moves columns); `Mod+I`/`Mod+K` focus workspaces (`Shift` moves column to workspace, `Ctrl` moves workspace)
-  - `Mod+M` toggles column widths (`0.5`, `1.0`), `Mod+Shift+M` fullscreen, `Mod+C` center column, `Mod+W` tabbed column, `Mod+Minus`/`Mod+Equal` resize `-10%`/`+10%`
-  - `Mod+1..9` focus numbered workspaces (`Shift` moves column)
-  - `Mod+Left/Down/Up/Right` monitor focus (`Shift` moves column, `Ctrl` moves workspace)
-  - `XF86Audio*` (`wpctl` / `playerctl`), `XF86MonBrightness*` (`brightnessctl`), `Print` / `XF86Launch1` screenshots saved to `~/Pictures/Screenshots/`
-  - `Alt+Tab` / `Alt+Shift+Tab` recent windows on current output (overrides Super+Tab)
-- **Visual and window rules**:
-  - `prefer-no-csd`, `animations { off }`, `hotkey-overlay { skip-at-startup }`, `gestures { hot-corners { off } }`
-  - `layout`: `always-center-single-column`, `gaps 10`, `default-column-width { proportion 0.5 }`, `preset-column-widths { proportion 0.5; proportion 1.0 }`, Zenburn-toned focus ring (`#7F9F7F` active, `#3F3F3F` inactive, `#CC9393` urgent)
-  - Window rules: `com.mitchellh.ghostty` opens maximized; inactive windows `opacity 0.9`; calculators, Nautilus, portals, Zen PiP, and Zoom open floating
-  - `environment { XDG_CURRENT_DESKTOP "niri" }`
-  - Startup processes: `spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"` and `spawn-at-startup "mako"`
+Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG_CONFIG_HOME:-$HOME/.config}/niri/config.kdl` (back up any existing differing file first), then adapt only the host-specific parts:
+- **Monitor outputs**: never copy another host's `output` block. On a fresh machine, leave `output` unset (Niri auto-configures outputs) or run `niri msg outputs` inside a live session and add host-specific `output "<name>" { ... }` blocks with the user.
+- **Keyboard layout**: defaults to `layout "us,se"` with `options "grp:shifts_toggle"`; ask the user if the host needs a different layout.
+- **Voxtype bindings**: keep `Mod+H` / `Mod+Shift+H` when [`dictation-voxtype.md`](dictation-voxtype.md) is in scope, or omit them if Voxtype is not installed.
+- **Screenshots directory**: ensure `~/Pictures/Screenshots` exists (`mkdir -p ~/Pictures/Screenshots`).
 
 ### 2. Fuzzel, Mako, and Swaylock
 
@@ -118,8 +106,35 @@ Niri owns **Layer 1 (`Mod` / `Super`)** of the 3-layer keybinding model: right-h
   QT_QPA_PLATFORMTHEME_QT6=gtk3
   TERMINAL=ghostty
   ```
-- **GTK 3 & 4** (`gtk-3.0/settings.ini` and `gtk-4.0/settings.ini`): light theme (`gtk-application-prefer-dark-theme=false`), `gtk-theme-name=Breeze`, `gtk-icon-theme-name=breeze`, `gtk-cursor-theme-name=breeze_cursors`, `gtk-enable-animations=false`, `gtk-font-name=JetBrains Mono, 10` (mirror in `xsettingsd/xsettingsd.conf` for XWayland apps if needed).
-- **Fontconfig** (`${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/fonts.conf`): include `<dir>~/.local/share/fonts</dir>` plus synthetic oblique and synthetic bold rules for fonts lacking italic/bold weights, then run `fc-cache -f`.
+- **GTK 3 & 4** (`${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0/settings.ini` and `gtk-4.0/settings.ini`):
+  ```ini
+  [Settings]
+  gtk-application-prefer-dark-theme=false
+  gtk-cursor-blink=true
+  gtk-cursor-blink-time=1000
+  gtk-cursor-theme-name=breeze_cursors
+  gtk-cursor-theme-size=24
+  gtk-decoration-layout=icon:minimize,maximize,close
+  gtk-enable-animations=false
+  gtk-font-name=JetBrains Mono, 10
+  gtk-icon-theme-name=breeze
+  gtk-primary-button-warps-slider=true
+  gtk-sound-theme-name=ocean
+  gtk-theme-name=Breeze
+  ```
+- **XWayland GTK settings** (`${XDG_CONFIG_HOME:-$HOME/.config}/xsettingsd/xsettingsd.conf`, optional):
+  ```ini
+  Gtk/EnableAnimations 0
+  Gtk/DecorationLayout "icon:minimize,maximize,close"
+  Net/ThemeName "Breeze"
+  Gtk/PrimaryButtonWarpsSlider 1
+  Gtk/CursorThemeSize 24
+  Gtk/CursorThemeName "breeze_cursors"
+  Net/SoundThemeName "ocean"
+  Net/IconThemeName "breeze"
+  Gtk/FontName "JetBrains Mono, 10"
+  ```
+- **Fontconfig**: install [`../templates/fontconfig/fonts.conf`](../templates/fontconfig/fonts.conf) to `${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/fonts.conf`, then run `fc-cache -f`.
 - **Default apps** (`${XDG_CONFIG_HOME:-$HOME/.config}/mimeapps.list`): map `x-scheme-handler/http`, `x-scheme-handler/https`, `text/html` to `zen.desktop` (when Zen Browser is installed) and mailto handlers to Thunderbird if installed.
 - **Audio services**: enable user units `pipewire.socket`, `pipewire-pulse.socket`, and `wireplumber.service`.
 

@@ -13,6 +13,10 @@ This repo holds personal skills and the selection of upstream skills that get in
 
 **Ownership.** Everything under `vendor/` is upstream and read-only: never edit, commit, or stage files inside a submodule. When a personal skill needs an upstream skill to behave differently, carry that change in the personal skill (see below), and leave the upstream file as the submodule delivers it.
 
+## System changes (`skills/dotfiles`)
+
+This repo is the central index for personal system updates. When asked from this repo to add, swap, modify, or remove a tool, config, keybinding, or workflow on the machine, read [`skills/dotfiles/SKILL.md`](skills/dotfiles/SKILL.md) and follow **Mode A: Evolve the System**: analyze skill and system impact first, update the skill, align and verify on the live machine, then reconcile any live findings back into the skill so the repo stays the authoritative index.
+
 ## Writing personal skills
 
 Write each one as if it shipped beside its base skill: same structure, same rules as its source repo's `AGENTS.md` (for Matt that is `vendor/matt/AGENTS.md`) except where this file says otherwise, and the voice of the upstream skills nearest to it (read two or three before drafting).

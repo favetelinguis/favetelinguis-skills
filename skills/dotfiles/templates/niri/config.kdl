@@ -10,6 +10,9 @@ binds {
     Mod+Space hotkey-overlay-title="Application Launcher" {
         spawn "fuzzel"
     }
+    Mod+Y hotkey-overlay-title="Clipboard History" {
+        spawn-sh "sel=$(cliphist list | fuzzel --dmenu --prompt='yank> ' --width=80 --lines=15 --with-nth='{2..}') && [ -n \"$sel\" ] && printf '%s\\n' \"$sel\" | cliphist decode | wl-copy"
+    }
     Mod+Alt+L hotkey-overlay-title="Lock Screen" {
         spawn "swaylock"
     }

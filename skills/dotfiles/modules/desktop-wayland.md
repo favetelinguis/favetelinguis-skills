@@ -27,6 +27,7 @@ Niri owns **Layer 1 (`Mod` / `Super`)** of the 3-layer keybinding model: right-h
 
 Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG_CONFIG_HOME:-$HOME/.config}/niri/config.kdl` (back up any existing differing file first), then adapt only the host-specific parts:
 - **Monitor outputs**: never copy another host's `output` block. On a fresh machine, leave `output` unset (Niri auto-configures outputs) or run `niri msg outputs` inside a live session and add host-specific `output "<name>" { ... }` blocks with the user.
+- **Clipboard history**: `Mod+Y` opens `cliphist list` in `fuzzel --dmenu` (with `--with-nth='{2..}'` to hide the numeric `cliphist` ID while still passing the full line to `cliphist decode`) and copies the selection via `wl-copy` (backed by `wl-paste --watch cliphist store`). On Ubuntu, `wl-clipboard` and `fuzzel` come from `apt`; install `cliphist` via `apt` (24.10+) or its Go binary/release. Note: `--with-nth` range syntax (`{2..}`) requires `fuzzel >= 1.12`; use `--with-nth=2` on older packages.
 - **Keyboard layout**: defaults to `layout "us,se"` with `options "grp:shifts_toggle"`; ask the user if the host needs a different layout.
 - **Voxtype bindings**: keep `Mod+H` / `Mod+Shift+H` when [`dictation-voxtype.md`](dictation-voxtype.md) is in scope, or omit them if Voxtype is not installed.
 - **Screenshots directory**: ensure `~/Pictures/Screenshots` exists (`mkdir -p ~/Pictures/Screenshots`).
@@ -35,6 +36,22 @@ Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG
 
 - **`${XDG_CONFIG_HOME:-$HOME/.config}/fuzzel/fuzzel.ini`**:
   ```ini
+  [main]
+  font=JetBrains Mono:size=12
+  dpi-aware=no
+  prompt="> "
+  width=60
+  lines=12
+  horizontal-pad=20
+  vertical-pad=12
+  inner-pad=8
+  match-counter=yes
+
+  [border]
+  width=2
+  radius=8
+  selection-radius=4
+
   [colors]
   background=fbf7f0f2
   text=000000ff

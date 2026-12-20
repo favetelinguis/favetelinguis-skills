@@ -46,8 +46,13 @@ IFS="$tab" read -r name cmd extra_env <<EOF
 $choice
 EOF
 
-cwd=$(herdr pane current ${HERDR_ACTIVE_PANE_ID:+--pane "$HERDR_ACTIVE_PANE_ID"} 2>/dev/null | jq -r '.result.pane.cwd // empty')
+pane_json=$(herdr pane current ${HERDR_ACTIVE_PANE_ID:+--pane "$HERDR_ACTIVE_PANE_ID"} 2>/dev/null || true)
+cwd=$(printf '%s' "$pane_json" | jq -r '.result.pane.cwd // empty')
+origin_ws=$(printf '%s' "$pane_json" | jq -r '.result.pane.workspace_id // empty')
+origin_tab=$(printf '%s' "$pane_json" | jq -r '.result.pane.tab_id // empty')
 [ -n "$cwd" ] || cwd="$PWD"
+[ -n "$origin_ws" ] || origin_ws="${HERDR_WORKSPACE_ID:-}"
+[ -n "$origin_tab" ] || origin_tab="${HERDR_TAB_ID:-}"
 
 register_emacs_hook() {
   emacsclient -w 5 -e "(progn (defun herdr/tui-once () (remove-hook 'server-after-make-frame-hook #'herdr/tui-once) (run-at-time 0 nil (lambda (f) (when (frame-live-p f) (with-selected-frame f $1 (delete-other-windows)))) (selected-frame))) (add-hook 'server-after-make-frame-hook #'herdr/tui-once))" >/dev/null
@@ -77,9 +82,38 @@ set -- tab create --label "$name" --focus
 [ -n "$cwd" ] && set -- "$@" --cwd "$cwd"
 [ -n "${extra_env:-}" ] && set -- "$@" --env "$extra_env"
 
-pane_id=$(herdr "$@" | jq -r '.result.root_pane.pane_id')
+created_json=$(herdr "$@")
+new_tab_id=$(printf '%s' "$created_json" | jq -r '.result.tab.tab_id // empty')
+pane_id=$(printf '%s' "$created_json" | jq -r '.result.root_pane.pane_id // empty')
 
 [ -n "$pane_id" ] && [ "$pane_id" != "null" ] || exit 1
+
+if [ -n "$new_tab_id" ] && [ -n "$origin_tab" ] && [ -n "$origin_ws" ] && command -v python3 >/dev/null 2>&1; then
+  move_idx=$(herdr tab list --workspace "$origin_ws" 2>/dev/null | jq -r --arg origin "$origin_tab" --arg new "$new_tab_id" '
+    (.result.tabs // []) as $tabs
+    | ($tabs | map(.tab_id) | index($origin)) as $oi
+    | ($tabs | map(.tab_id) | index($new)) as $ni
+    | if $oi != null and $ni != null and ($oi + 1) < $ni then ($oi + 1) else empty end
+  ')
+  sock_path="${HERDR_SOCKET_PATH:-${XDG_CONFIG_HOME:-$HOME/.config}/herdr/herdr.sock}"
+  if [ -n "$move_idx" ] && [ -S "$sock_path" ]; then
+    python3 - "$sock_path" "$new_tab_id" "$move_idx" <<'PY' >/dev/null 2>&1 || true
+import json, socket, sys
+
+sock_path, tab_id, insert_index = sys.argv[1], sys.argv[2], int(sys.argv[3])
+with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+    s.settimeout(2)
+    s.connect(sock_path)
+    req = {
+        "id": "tui-launcher:tab:move",
+        "method": "tab.move",
+        "params": {"tab_id": tab_id, "insert_index": insert_index},
+    }
+    s.sendall((json.dumps(req) + "\n").encode())
+    s.recv(4096)
+PY
+  fi
+fi
 
 herdr pane wait-output "$pane_id" --regex '\S' --timeout 5000 >/dev/null 2>&1 || true
 herdr pane run "$pane_id" "$cmd; exit" >/dev/null

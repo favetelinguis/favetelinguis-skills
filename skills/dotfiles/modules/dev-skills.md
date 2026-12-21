@@ -43,7 +43,7 @@ Ensure both entries are in `${XDG_CONFIG_HOME:-$HOME/.config}/mise/config.toml` 
 ## Configure & adapt
 
 - **PATH**: ensure `$HOME/.local/bin` is on `PATH` (see [`shell.md`](shell.md)) so `wt-review` resolves.
-- **Herdr TUI launcher integration**: when [`terminal-and-keys.md`](terminal-and-keys.md) is installed, `bv` is automatically included in Herdr's `tui-launcher.sh` (`Hyper+Space` -> `bv`) so you can open Beads Viewer in a focused tab from any workspace.
+- **Herdr TUI launcher integration**: when [`terminal-and-keys.md`](terminal-and-keys.md) is installed, `bv` is automatically included in Herdr's `tui-launcher.sh` (`Hyper+Space` -> `beads viewer`) so you can open Beads Viewer in a focused tab from any workspace.
 - **Submodule hygiene**: if the repo was cloned without `--recurse-submodules`, run `git submodule update --init --recursive` before `./link-skills.sh`.
 
 ## Verify

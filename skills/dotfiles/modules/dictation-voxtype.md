@@ -66,6 +66,10 @@ spoken_punctuation = false
   systemctl --user enable --now voxtype.service
   ```
 
+### 3. Herdr TUI launcher integration
+
+When [`terminal-and-keys.md`](terminal-and-keys.md) is installed, `voxtype` is included in Herdr's `tui-launcher.sh` (`Hyper+Space` -> `voxtype`, running `voxtype configure`) so you can open the interactive configuration TUI in a focused tab from any workspace.
+
 ## Verify
 
 - `voxtype --version` succeeds.

@@ -117,3 +117,4 @@ Read only the `modules/*.md` files required for the agreed tools and their liste
 | [`modules/desktop-wayland.md`](modules/desktop-wayland.md) | Niri, `fuzzel`, `mako`, `swaylock`, fonts, GTK, `environment.d`, `mimeapps`, PipeWire | Linux Wayland | `terminal-and-keys`, `apps-and-ide` (optional) |
 | [`modules/dictation-voxtype.md`](modules/dictation-voxtype.md) | `voxtype`, Parakeet model, user systemd service | Linux Wayland | `desktop-wayland` (for Niri triggers) |
 | [`modules/os-arch.md`](modules/os-arch.md) | `yay`, `makepkg.conf`, `paccache`, optional system services | Arch Linux | None |
+| [`modules/server-testing.md`](modules/server-testing.md) | Local VM server-testing stack: QEMU/KVM (`qemu-desktop`), `libvirt`, `virt-install`, `virt-manager`, `dnsmasq`, `edk2-ovmf`, `butane` | Linux (KVM) | `packages-and-mise` (for `butane`) |

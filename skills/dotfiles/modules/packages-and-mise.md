@@ -76,12 +76,13 @@ btop = "latest"
 "npm:openclaw" = "latest"
 "github:slgobinath/java-index" = "latest"
 
-# Kubernetes and secrets
+# Kubernetes, infrastructure, and secrets
 kubectl = "latest"
 k9s = "latest"
 flux2 = "latest"
 talosctl = "latest"
 "aqua:getsops/sops" = "3.13.3"
+"github:coreos/butane" = "latest"
 
 [settings]
 # Skip minimum-release-age supply-chain cooldown for trusted fast-moving repos

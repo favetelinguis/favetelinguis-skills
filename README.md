@@ -13,6 +13,7 @@ Matt's upstream skills own the core development loop (`grill-with-docs` -> `to-s
 - **[dotfiles](./skills/dotfiles/SKILL.md)**: System-agnostic guide to reproduce one, several, or all personal tools, configs, and workflows (terminal-first CLI/TUI stack, 3-layer Niri/Herdr/Emacs keybindings, ZSA Voyager firmware, Modus Operandi Tinted theme, Zen Browser) on any machine.
 - **[goal](./skills/goal/SKILL.md)**: Before any design, find the real goal behind an ask with goal-oriented RE (5 Whys, KAOS goal patterns, OR-refinement, obstacle analysis), research existing work and routes, and publish a goal brief on the tracker (runs before `grill-with-docs` or `wayfinder`).
 - **[explain-diff](./skills/explain-diff/SKILL.md)**: Explain a diff or PR in your own words, get grilled until your model matches the code, and leave with review comments. Its blind reviewer runs `code-review` (complements `code-review` and `grilling`).
+- **[local-os-testing](./skills/local-os-testing/SKILL.md)**: Guide agents to the local QEMU/KVM + libvirt + `virt-install` + `edk2-ovmf` + `butane` stack when testing or running guest OSes on this machine.
 - **[setup-llm-wiki](./skills/setup-llm-wiki/SKILL.md)**: Set up Karpathy's LLM wiki pattern with raw sources, a maintained wiki, self-contained agent instructions, a strict file format, and a human README.
 
 Parked (kept in the repo, commented out in `skills.conf`, not installed):

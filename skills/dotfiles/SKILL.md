@@ -12,7 +12,7 @@ This skill (and the `favetelinguis-skills` repository) is the single source of t
 
 Carry these four preferences across every tool and OS whenever the target platform allows:
 
-1. **Terminal-first (CLI and TUI)**: prefer CLI tools and TUIs running inside Ghostty and Herdr over standalone GUI apps. Launch daily TUIs (`btop`, `k9s`, `bv`, `wiremix`, `netpala`, `bluetui`) and Emacs views (`dired`, `magit`, `pass`, `org-agenda`, `denote-journal`) from Herdr's `tui-launcher.sh`.
+1. **Terminal-first (CLI and TUI)**: prefer CLI tools and TUIs running inside Ghostty and Herdr over standalone GUI apps. Launch daily TUIs (`btop`, `k9s`, `talosctl`, `bv`, `wiremix`, `netpala`, `bluetui`) and Emacs views (`dired`, `magit`, `pass`, `org-agenda`, `denote-journal`) from Herdr's `tui-launcher.sh`.
 2. **3-layer harmonized keybindings**: keep OS/window management, terminal multiplexing, and editing on non-overlapping modifiers that mirror one another's spatial and structural logic:
    - **Layer 1, OS / WM (`Super` / `Mod`, Niri)**: right-hand inverted-T (`I`/`J`/`K`/`L`) for columns and workspaces (`Shift` moves, `Ctrl` reorders workspaces), `Mod+M` column width, `Mod+Shift+M` fullscreen, `Mod+Space` app launcher, `Mod+H` dictation.
    - **Layer 2, Multiplexer (`Hyper` = Right Alt = `Ctrl+Alt+Super` -> Ghostty -> Herdr `Ctrl-T` prefix)**: left-hand inverted-T (`E`/`S`/`D`/`F`) for workspaces and tabs (`Shift` reorders), `H-o`/`H-O` pane cycle/rotate, `H-1..7` tabs, `H-space` TUI launcher, `H-r` reviewr, and **Emacs-style `H-x` leader chords** (`H-x 2`/`3` splits, `H-x t 2`/`0`/`r` tabs, `H-x 5 2`/`0`/`r` workspaces, `H-x b` picker, `H-x x` goto, `C-g`/`Esc` cancel).

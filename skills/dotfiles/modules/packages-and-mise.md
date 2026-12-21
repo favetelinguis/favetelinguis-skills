@@ -28,7 +28,7 @@ Install only what the agreed scope needs. Ask before invoking the system package
 | Network & transfer | `aria2 wget unzip` | `aria2 wget unzip` | `aria2 wget unzip` | `aria2 wget unzip` |
 | Terminal & debug | `rlwrap strace` | `rlwrap` | `rlwrap strace` | `rlwrap strace` |
 | Password store | `pass` | `pass` | `pass` | `pass` |
-| Containers & VPN | `docker docker-compose tailscale` | OrbStack / Docker Desktop, `tailscale` | `docker.io docker-compose-plugin`, Tailscale repo | `docker-cli docker-compose`, Tailscale repo |
+| Containers & VPN | `podman podman-compose podman-docker tailscale` | `podman podman-compose`, `tailscale` | `podman podman-compose`, Tailscale repo | `podman podman-compose podman-docker`, Tailscale repo |
 
 ### 3. `mise` tools
 

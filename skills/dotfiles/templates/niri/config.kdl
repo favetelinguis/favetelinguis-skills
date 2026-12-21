@@ -360,6 +360,7 @@ overview {
 
 spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
 spawn-at-startup "mako"
+spawn-at-startup "nirinotify"
 
 environment {
     XDG_CURRENT_DESKTOP "niri"

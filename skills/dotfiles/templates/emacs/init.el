@@ -903,6 +903,14 @@ Its parent is `mode-specific-map' so standard C-c bindings keep working."
 	(start-process "open-in-ide" nil ide "--line" line "--column" col file)
       (user-error "Buffer is not visiting a file"))))
 
+;; Open beads_viewer (bv) temp drafts in view-mode by default so reading and
+;; searching are read-only; toggle with C-x C-q to edit and save back via br.
+(add-hook 'find-file-hook
+          (lambda ()
+            (when (and buffer-file-name
+                       (string-match-p "/bv-edit-[^/]*\\.md\\'" buffer-file-name))
+              (view-mode 1))))
+
 ;; Load local_only config if present important this comes last so i can override
 ;; Patterns to use in extensions
 ;; build modes extending tabulated-list-mode with trasient menues for each mode kubed is a good example module

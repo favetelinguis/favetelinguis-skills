@@ -24,7 +24,11 @@ add_entry "wiremix" "wiremix" "" "wiremix"
 add_entry "btop" "btop" "" "btop"
 add_entry "k9s" "k9s" "" "k9s"
 add_entry "talosctl" "talosctl dashboard" "" "talosctl"
-add_entry "beads viewer" "bv" "" "bv"
+bv_cmd="bv"
+if [ -x "$HOME/.local/share/bv-editor/emacs" ]; then
+  bv_cmd='PATH="$HOME/.local/share/bv-editor:$PATH" EDITOR=emacs bv'
+fi
+add_entry "beads viewer" "$bv_cmd" "NO_COLOR=1" "bv"
 add_entry "voxtype" "voxtype configure" "" "voxtype"
 add_entry "emacs" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"
 add_entry "pass" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"

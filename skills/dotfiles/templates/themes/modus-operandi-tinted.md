@@ -36,3 +36,4 @@ Canonical light palette shared across terminal, editor, TUI tools, and prompt co
 - btop: [`btop.theme`](btop.theme)
 - k9s: [`k9s-skin.yaml`](k9s-skin.yaml)
 - Herdr, wiremix, netpala, fzf, `LS_COLORS`: inline in their respective modules, derived from this table.
+- `bv` (`beads_viewer`): `theme: light` in `${XDG_CONFIG_HOME:-$HOME/.config}/bv/config.yaml`, launched from Herdr's `tui-launcher.sh` with `NO_COLOR=1` so the `?` help overlay renders in clean monochrome on `#fbf7f0`.

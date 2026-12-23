@@ -10,6 +10,7 @@ Personal skills, plus the upstream skills they build on, installed into `~/.agen
 
 Matt's upstream skills own the core development loop (`grill-with-docs` -> `to-spec` -> `to-tickets` -> `implement` / `tdd` -> `code-review` -> `retro`). The personal skills in [skills/](./skills) fill in personal tooling around it. Installed:
 
+- **[ai-ops](./skills/ai-ops/SKILL.md)**: Technology-agnostic, silent read-only incident triage and SRE root-cause investigation driven by an `AGENTS.md` ops map, CLIs, and browser observability tools.
 - **[dotfiles](./skills/dotfiles/SKILL.md)**: System-agnostic guide to reproduce one, several, or all personal tools, configs, and workflows (terminal-first CLI/TUI stack, 3-layer Niri/Herdr/Emacs keybindings, ZSA Voyager firmware, Modus Operandi Tinted theme, Zen Browser) on any machine.
 - **[goal](./skills/goal/SKILL.md)**: Before any design, find the real goal behind an ask with goal-oriented RE (5 Whys, KAOS goal patterns, OR-refinement, obstacle analysis), research existing work and routes, and publish a goal brief on the tracker (runs before `grill-with-docs` or `wayfinder`).
 - **[explain-diff](./skills/explain-diff/SKILL.md)**: Explain a diff or PR in your own words, get grilled until your model matches the code, and leave with review comments. Its blind reviewer runs `code-review` (complements `code-review` and `grilling`).

@@ -14,7 +14,7 @@ Linux Wayland desktops only. Skip this module on macOS, X11-only, or headless ho
 
 Ask before installing packages. Arch Linux package names are listed below; map to equivalent packages on Fedora/Debian/Ubuntu.
 
-- **Compositor and Wayland stack**: `niri`, `fuzzel`, `mako`, `swaylock`, `swayidle`, `brightnessctl`, `wl-clipboard`, `cliphist`, `wtype`, `libnotify`, `xwayland-satellite`, `xdg-desktop-portal-gnome`, `xdg-utils`, `wayland-protocols`
+- **Compositor and Wayland stack**: `niri`, `fuzzel`, `mako`, `swaylock`, `swayidle`, `brightnessctl`, `batsignal`, `wl-clipboard`, `cliphist`, `wtype`, `libnotify`, `xwayland-satellite`, `xdg-desktop-portal-gnome`, `xdg-utils`, `wayland-protocols`
 - **Fonts**: `ttf-jetbrains-mono`, `ttf-jetbrains-mono-nerd`
 - **Audio (PipeWire)**: `pipewire`, `pipewire-alsa`, `pipewire-jack`, `pipewire-pulse`, `wireplumber`, `gst-plugin-pipewire`
 - **Mail (optional)**: `thunderbird`
@@ -30,6 +30,7 @@ Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG
 - **Clipboard history**: `Mod+Y` opens `cliphist list` in `fuzzel --dmenu` (with `--with-nth='{2..}'` to hide the numeric `cliphist` ID while still passing the full line to `cliphist decode`) and copies the selection via `wl-copy` (backed by `wl-paste --watch cliphist store`). On Ubuntu, `wl-clipboard` and `fuzzel` come from `apt`; install `cliphist` via `apt` (24.10+) or its Go binary/release. Note: `--with-nth` range syntax (`{2..}`) requires `fuzzel >= 1.12`; use `--with-nth=2` on older packages.
 - **Keyboard layout**: defaults to `layout "us,se"` with `options "grp:shifts_toggle"`; ask the user if the host needs a different layout.
 - **Layout-switch notifications (`nirinotify`)**: Niri does not emit desktop notifications on layout changes. Build and install `favetelinguis/niri_notifications` (`make install` to `/usr/local/bin/nirinotify`; requires `systemd` headers/libs) and keep `spawn-at-startup "nirinotify"` in `config.kdl` so it inherits `NIRI_SOCKET` and sends D-Bus notifications to `mako`. Remove that startup line if `nirinotify` is not installed.
+- **Low-battery notifications (`batsignal`)**: `spawn-at-startup "batsignal" "-i" "-w" "25" "-c" "15"` sends desktop notifications via `libnotify` to `mako` (normal urgency warning at 25%, critical persistent alert at 15%). `-i` ignores missing-battery errors on desktop hosts. On Debian/Ubuntu or Fedora where `batsignal` is not in default repos, build from source (`electrickite/batsignal`) or remove that startup line.
 - **Voxtype bindings**: keep `Mod+H` / `Mod+Shift+H` when [`dictation-voxtype.md`](dictation-voxtype.md) is in scope, or omit them if Voxtype is not installed.
 - **Screenshots directory**: ensure `~/Pictures/Screenshots` exists (`mkdir -p ~/Pictures/Screenshots`).
 
@@ -79,7 +80,7 @@ Install [`../templates/niri/config.kdl`](../templates/niri/config.kdl) to `${XDG
   border-radius=15
   icons=0
   max-icon-size=64
-  default-timeout=5000
+  default-timeout=10000
   ignore-timeout=1
   font=monospace 10
 

@@ -361,6 +361,7 @@ overview {
 spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
 spawn-at-startup "mako"
 spawn-at-startup "nirinotify"
+spawn-at-startup "batsignal" "-i" "-w" "25" "-c" "15"
 
 environment {
     XDG_CURRENT_DESKTOP "niri"

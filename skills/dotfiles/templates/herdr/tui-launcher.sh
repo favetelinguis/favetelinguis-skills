@@ -33,6 +33,7 @@ add_entry "voxtype" "voxtype configure" "" "voxtype"
 add_entry "editor" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"
 add_entry "pass" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"
 add_entry "git" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"
+add_entry "diff" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"
 add_entry "agenda" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"
 add_entry "journal" "emacsclient -nw" "TERM=${emacs_term}" "emacsclient"
 
@@ -75,6 +76,10 @@ case "$name" in
   git)
     elisp_cwd=$(printf '%s' "$cwd" | sed 's/\\/\\\\/g; s/"/\\"/g')
     register_emacs_hook "(magit-status \"$elisp_cwd\")"
+    ;;
+  diff)
+    elisp_cwd=$(printf '%s' "$cwd" | sed 's/\\/\\\\/g; s/"/\\"/g')
+    register_emacs_hook "(my/magit-diff-working-tree \"$elisp_cwd\")"
     ;;
   agenda)
     register_emacs_hook "(my/org-agenda-with-todos)"

@@ -452,7 +452,23 @@
     (setq project-switch-commands
 	  (assoc-delete-all 'project-vc-dir project-switch-commands))
     (keymap-set project-prefix-map "v" #'magit-project-status)
-    (add-to-list 'project-switch-commands '(magit-project-status "Magit") t)))
+    (add-to-list 'project-switch-commands '(magit-project-status "Magit") t))
+  :config
+  ;; Keep the top diffstat expanded in magit-diff-mode while collapsing file
+  ;; diffs below it, and size the diffstat to the window width.
+  (add-to-list 'magit-section-initial-visibility-alist '([file diffbuf] . hide))
+  (setq magit-diff-extra-stat-arguments
+        #'magit-diff-use-window-width-as-stat-width))
+
+(defun my/magit-diff-working-tree (&optional directory)
+  "Open `magit-diff-working-tree' against HEAD with --stat in DIRECTORY."
+  (interactive)
+  (require 'magit)
+  (let* ((default-directory (or directory default-directory))
+         (args (car (magit-diff-arguments 'magit-diff-mode))))
+    (unless (member "--stat" args)
+      (push "--stat" args))
+    (magit-diff-working-tree "HEAD" args)))
 
 (use-package git-timemachine
   :ensure t

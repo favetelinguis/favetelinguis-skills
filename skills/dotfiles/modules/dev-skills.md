@@ -57,7 +57,7 @@ Ensure both entries are in `${XDG_CONFIG_HOME:-$HOME/.config}/mise/config.toml` 
   ```
 
   and `chmod +x ~/.local/share/bv-editor/emacs`. In `~/.emacs.d/init.el`, `bv-edit-*.md` temp drafts open in `view-mode` by default so reading and `C-s` searching are read-only; press `C-x C-q` when you want to edit and save back via `br update`.
-- **Herdr TUI launcher integration**: when [`terminal-and-keys.md`](terminal-and-keys.md) is installed, `bv` is automatically included in Herdr's `tui-launcher.sh` (`Hyper+Space` -> `beads viewer`) with `NO_COLOR=1` and (when `~/.local/share/bv-editor/emacs` exists) `PATH="$HOME/.local/share/bv-editor:$PATH" EDITOR=emacs bv`. Combined with `theme: light`, `NO_COLOR=1` strips the hardcoded bright Dracula colors from `bv`'s `?` help overlay (rendered via the theme renderer) to clean monochrome while keeping readable light-mode contrast on `#fbf7f0`.
+- **Herdr TUI launcher integration**: when [`terminal-and-keys.md`](terminal-and-keys.md) is installed, `bv` is automatically included in Herdr's `tui-launcher.sh` (`Hyper+Space` -> `issues`) with `NO_COLOR=1` and (when `~/.local/share/bv-editor/emacs` exists) `PATH="$HOME/.local/share/bv-editor:$PATH" EDITOR=emacs bv`. Combined with `theme: light`, `NO_COLOR=1` strips the hardcoded bright Dracula colors from `bv`'s `?` help overlay (rendered via the theme renderer) to clean monochrome while keeping readable light-mode contrast on `#fbf7f0`.
 - **Submodule hygiene**: if the repo was cloned without `--recurse-submodules`, run `git submodule update --init --recursive` before `./link-skills.sh`.
 
 ## Verify

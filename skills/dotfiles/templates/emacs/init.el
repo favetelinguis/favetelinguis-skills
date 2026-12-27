@@ -263,7 +263,10 @@
   :custom
   ;; Emacs 31: use the built-in tree-sitter mode; the grammar is installed on
   ;; first use (`treesit-auto-install-grammar' defaults to `ask').
-  (treesit-enabled-modes '(dockerfile-ts-mode)))
+  (treesit-enabled-modes '(dockerfile-ts-mode
+                           go-ts-mode
+                           go-mod-ts-mode
+                           go-work-ts-mode)))
 
 (use-package isearch
   :ensure nil
@@ -296,7 +299,10 @@
   :hook ((java-mode . eglot-ensure)
          (java-ts-mode . eglot-ensure)
          (my/java-index-yaml-mode . eglot-ensure)
-         (my/java-index-properties-mode . eglot-ensure))
+         (my/java-index-properties-mode . eglot-ensure)
+         (go-ts-mode . eglot-ensure)
+         (go-mod-ts-mode . eglot-ensure)
+         (go-work-ts-mode . eglot-ensure))
   :custom
   (eglot-autoshutdown t)
   (eglot-confirm-server-edits nil)
@@ -356,6 +362,9 @@
 
 (use-package project
   :ensure nil
+  :custom
+  ;; Recognize Go module/workspace roots inside monorepos or outside Git.
+  (project-vc-extra-root-markers '("go.mod" "go.work"))
   :preface
   (defun my/project-refresh ()
     (interactive)

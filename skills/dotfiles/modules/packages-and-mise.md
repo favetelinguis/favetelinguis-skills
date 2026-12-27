@@ -44,6 +44,8 @@ java = "latest"
 maven = "latest"
 jbang = "latest"
 quarkus = "latest"
+go = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
 rust = { version = "stable", components = ["rust-analyzer", "rust-src"] }
 cargo-binstall = "latest"
 cargo-dist = "latest"

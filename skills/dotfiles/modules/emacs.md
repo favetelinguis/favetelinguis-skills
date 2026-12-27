@@ -7,7 +7,7 @@ Any OS (Linux, macOS, WSL, headless servers). Configured for terminal (TTY) Emac
 ## Dependencies
 
 - [`shell.md`](shell.md) (optional) for `ALTERNATE_EDITOR=""`, `EDITOR`/`VISUAL`/`GIT_EDITOR`, `xterm-direct` 24-bit TTY color, and `e`/`ec`/`ecn` aliases.
-- Optional runtime tools referenced by `init.el`: `git`, `ripgrep`, `zoxide` (for `consult-zoxide` on `C-c j` and `j` in Dired), `pass`, and `~/org-agenda` / `~/notes` directories.
+- Optional runtime tools referenced by `init.el`: `git`, `ripgrep`, `zoxide` (for `consult-zoxide` on `C-c j` and `j` in Dired), `pass`, `go` and `gopls` (for `go-ts-mode` / `go-mod-ts-mode` / `go-work-ts-mode` with Eglot and `gofmt` via Apheleia), and `~/org-agenda` / `~/notes` directories.
 
 ## Install
 

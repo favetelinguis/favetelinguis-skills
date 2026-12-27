@@ -39,8 +39,8 @@ prompt_new_workspace_name = true
 enabled = false
 
 [keys]
-# Matches Ghostty's Ctrl-T prefix (\x14)
-prefix = "ctrl+t"
+# Matches Ghostty's Hyper-t prefix (CSI 116;15u), leaving Ctrl-T and Ctrl-B free
+prefix = "ctrl+alt+super+t"
 cycle_pane_next = "prefix+o"
 move_tab_previous = "prefix+<"
 move_tab_next = "prefix+>"

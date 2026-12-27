@@ -11,52 +11,52 @@ keybind = clear
 quick-terminal-animation-duration = 0
 keybind = "global:alt+space=toggle_quick_terminal"
 
-# --- Herdr Hyper keybindings (Right Alt = ctrl+alt+super, prefix = Ctrl-T / \x14) ---
+# --- Herdr Hyper keybindings (Right Alt = ctrl+alt+super, prefix = H-t / CSI 116;15u) ---
 
 # Direct movement (left-hand inverted-T e/s/d/f + o for panes; Shift = move/swap)
-keybind = "ctrl+alt+super+e=text:\x14{"
-keybind = "ctrl+alt+super+d=text:\x14}"
-keybind = "ctrl+alt+super+s=text:\x14p"
-keybind = "ctrl+alt+super+f=text:\x14n"
-keybind = "ctrl+alt+super+shift+s=text:\x14<"
-keybind = "ctrl+alt+super+shift+f=text:\x14>"
-keybind = "ctrl+alt+super+o=text:\x14o"
-keybind = "ctrl+alt+super+shift+o=text:\x14O"
+keybind = "ctrl+alt+super+e=text:\x1b[116;15u{"
+keybind = "ctrl+alt+super+d=text:\x1b[116;15u}"
+keybind = "ctrl+alt+super+s=text:\x1b[116;15up"
+keybind = "ctrl+alt+super+f=text:\x1b[116;15un"
+keybind = "ctrl+alt+super+shift+s=text:\x1b[116;15u<"
+keybind = "ctrl+alt+super+shift+f=text:\x1b[116;15u>"
+keybind = "ctrl+alt+super+o=text:\x1b[116;15uo"
+keybind = "ctrl+alt+super+shift+o=text:\x1b[116;15uO"
 
 # Direct tabs (1-7)
-keybind = "ctrl+alt+super+one=text:\x141"
-keybind = "ctrl+alt+super+two=text:\x142"
-keybind = "ctrl+alt+super+three=text:\x143"
-keybind = "ctrl+alt+super+four=text:\x144"
-keybind = "ctrl+alt+super+five=text:\x145"
-keybind = "ctrl+alt+super+six=text:\x146"
-keybind = "ctrl+alt+super+seven=text:\x147"
+keybind = "ctrl+alt+super+one=text:\x1b[116;15u1"
+keybind = "ctrl+alt+super+two=text:\x1b[116;15u2"
+keybind = "ctrl+alt+super+three=text:\x1b[116;15u3"
+keybind = "ctrl+alt+super+four=text:\x1b[116;15u4"
+keybind = "ctrl+alt+super+five=text:\x1b[116;15u5"
+keybind = "ctrl+alt+super+six=text:\x1b[116;15u6"
+keybind = "ctrl+alt+super+seven=text:\x1b[116;15u7"
 
 # Direct toggles / modes
-keybind = "ctrl+alt+super+space=text:\x14 "
-keybind = "ctrl+alt+super+q=text:\x14x"
-keybind = "ctrl+alt+super+m=text:\x14z"
-keybind = "ctrl+alt+super+c=text:\x14["
-keybind = "ctrl+alt+super+b=text:\x14b"
-keybind = "ctrl+alt+super+r=text:\x14r"
+keybind = "ctrl+alt+super+space=text:\x1b[116;15u "
+keybind = "ctrl+alt+super+q=text:\x1b[116;15ux"
+keybind = "ctrl+alt+super+m=text:\x1b[116;15uz"
+keybind = "ctrl+alt+super+c=text:\x1b[116;15u["
+keybind = "ctrl+alt+super+b=text:\x1b[116;15ub"
+keybind = "ctrl+alt+super+r=text:\x1b[116;15ur"
 
 # --- Emacs-style H-x leader (one binding per structural action) ---
 
 # Panes (Emacs windows)
-keybind = "ctrl+alt+super+x>two=text:\x14-"
-keybind = "ctrl+alt+super+x>three=text:\x14v"
-keybind = "ctrl+alt+super+x>b=text:\x14w"
-keybind = "ctrl+alt+super+x>x=text:\x14g"
+keybind = "ctrl+alt+super+x>two=text:\x1b[116;15u-"
+keybind = "ctrl+alt+super+x>three=text:\x1b[116;15uv"
+keybind = "ctrl+alt+super+x>b=text:\x1b[116;15uw"
+keybind = "ctrl+alt+super+x>x=text:\x1b[116;15ug"
 
 # Tabs (H-x t)
-keybind = "ctrl+alt+super+x>t>two=text:\x14c"
-keybind = "ctrl+alt+super+x>t>zero=text:\x14X"
-keybind = "ctrl+alt+super+x>t>r=text:\x14T"
+keybind = "ctrl+alt+super+x>t>two=text:\x1b[116;15uc"
+keybind = "ctrl+alt+super+x>t>zero=text:\x1b[116;15uX"
+keybind = "ctrl+alt+super+x>t>r=text:\x1b[116;15uT"
 
 # Workspaces (H-x 5)
-keybind = "ctrl+alt+super+x>five>two=text:\x14N"
-keybind = "ctrl+alt+super+x>five>zero=text:\x14D"
-keybind = "ctrl+alt+super+x>five>r=text:\x14W"
+keybind = "ctrl+alt+super+x>five>two=text:\x1b[116;15uN"
+keybind = "ctrl+alt+super+x>five>zero=text:\x1b[116;15uD"
+keybind = "ctrl+alt+super+x>five>r=text:\x1b[116;15uW"
 
 # Cancel sequence (C-g / Esc)
 keybind = "ctrl+alt+super+x>ctrl+g=ignore"
